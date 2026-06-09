@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta tags vitais para mobile e Safari -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#F3F4F6">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Ranking A-Z</title>
+    
+    <!-- Fonte Roboto (Padrão Google Material) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Paleta de Cores Material Design 3 */
+        :root {
+            --md-bg: #F3F4F6;
+            --md-surface: #FFFFFF;
+            --md-primary: #6750A4;
+            --md-primary-container: #EADDFF;
+            --md-on-primary-container: #21005D;
+            --md-outline: #79747E;
+            --md-error: #B3261E;
+            --md-text: #1C1B1F;
+            --md-text-secondary: #49454F;
+        }
+
+        /* Reset e fundo consistente para o Safari */
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--md-bg);
+            color: var(--md-text);
+            font-family: 'Roboto', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none; /* Melhora o bounce no iOS */
+        }
+
+        /* Top App Bar */
+        header {
+            background-color: var(--md-surface);
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--md-primary);
+        }
+
+        /* Container Principal */
+        .container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Componente de Fast Input */
+        .input-card {
+            background: var(--md-surface);
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .input-card textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid var(--md-outline);
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            min-height: 80px;
+            resize: none;
+            margin-bottom: 12px;
+        }
+
+        .input-card textarea:focus {
+            outline: 2px solid var(--md-primary);
+            border-color: transparent;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: var(--md-primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 100px; /* Estilo pílula M3 */
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            min-height: 48px; /* Área de toque ideal para dedos */
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:active {
+            background-color: #553f87;
+        }
+
+        /* Lista de Cantores (Cards) */
+        #rankingList {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 40px;
+        }
+
+        .singer-card {
+            background: var(--md-surface);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--md-text);
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--md-error);
+            font-size: 20px;
+            font-weight: bold;
+            padding: 8px 12px;
+            min-height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .btn-delete:active {
+            background-color: #fce8e8;
+        }
+
+        /* Grid de Notas */
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            color: var(--md-text-secondary);
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 8px;
+            border: 1px solid var(--md-outline);
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            min-height: 48px;
+            /* Remove setas nativas de números */
+            -moz-appearance: textfield;
+        }
+
+        .input-group input::-webkit-outer-spin-button,
+        .input-group input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .input-group input:focus {
+            outline: 2px solid var(--md-primary);
+            border-color: transparent;
+        }
+
+        /* Footer do Card (Sentimento + Média) */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--md-primary-container);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .sentiment-select {
+            flex: 1;
+        }
+
+        .sentiment-select select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: var(--md-surface);
+            color: var(--md-text);
+            min-height: 48px;
+        }
+
+        .average-display {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            min-width: 70px;
+        }
+
+        .average-display span {
+            font-size: 12px;
+            color: var(--md-on-primary-container);
+            font-weight: 500;
+        }
+
+        .average-display strong {
+            font-size: 24px;
+            color: var(--md-primary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎵 Ranking A-Z</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- Fast Input Card -->
+        <div class="input-card">
+            <textarea id="newSingersList" placeholder="Cole nomes aqui (um por linha)..."></textarea>
+            <button class="btn-primary" onclick="addSingersBulk()">Adicionar Nomes</button>
+        </div>
+
+        <!-- Lista de Cards -->
+        <div id="rankingList">
+            <!-- Cards injetados via JS -->
+        </div>
+
+    </div>
+
+    <script>
+        const defaultSingers = [
+            "Agnaldo Rayol", "Agnaldo Timóteo", "Alceu Valença", "Alcione", "Alexandre Pires", 
+            "Almir Guineto", "Almir Sater", "Amado Batista", "Ana Carolina", "André Valadão", 
+            "Angela Maria", "Anitta", "Arlindo Cruz", "Arnaldo Antunes", "Astrud Gilberto", 
+            "Alaíde Costa", "André Abujamra", "Anelis Assumpção", "Arrigo Barnabé", "Ayrton Montarroyos"
+        ];
+
+        let singersData = [];
+
+        function initData() {
+            const savedData = localStorage.getItem('rankingMusicalData');
+            if (savedData) {
+                singersData = JSON.parse(savedData);
+            } else {
+                singersData = defaultSingers.map(name => ({
+                    id: Date.now() + Math.random(),
+                    name: name,
+                    album: '',
+                    song: '',
+                    general: '',
+                    sentiment: ''
+                }));
+                saveData();
+            }
+            renderList();
+        }
+
+        function saveData() {
+            localStorage.setItem('rankingMusicalData', JSON.stringify(singersData));
+        }
+
+        function calculateAverage(album, song, general) {
+            let sum = 0;
+            let count = 0;
+            
+            if (album !== '') { sum += parseFloat(album); count++; }
+            if (song !== '') { sum += parseFloat(song); count++; }
+            if (general !== '') { sum += parseFloat(general); count++; }
+
+            if (count === 0) return '-';
+            return (sum / count).toFixed(1);
+        }
+
+        function updateData(index, field, value) {
+            // Substitui vírgula por ponto para evitar erros em iOS
+            if (field === 'album' || field === 'song' || field === 'general') {
+                value = value.replace(',', '.');
+            }
+
+            singersData[index][field] = value;
+            saveData();
+            
+            if (field === 'album' || field === 'song' || field === 'general') {
+                const avg = calculateAverage(singersData[index].album, singersData[index].song, singersData[index].general);
+                document.getElementById(`avg-${index}`).innerText = avg;
+            }
+        }
+
+        function addSingersBulk() {
+            const textarea = document.getElementById('newSingersList');
+            const lines = textarea.value.split('\n');
+            let addedCount = 0;
+
+            lines.forEach(line => {
+                const name = line.trim();
+                if (name === '') return;
+
+                const exists = singersData.some(singer => singer.name.toLowerCase() === name.toLowerCase());
+                
+                if (!exists) {
+                    singersData.unshift({ // unshift para colocar o novo nome no topo da tela
+                        id: Date.now() + Math.random(),
+                        name: name,
+                        album: '',
+                        song: '',
+                        general: '',
+                        sentiment: ''
+                    });
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                saveData();
+                renderList();
+                textarea.value = '';
+            } else {
+                alert("Nenhum nome novo inserido. Verifique se os nomes já estão na lista.");
+                textarea.value = '';
+            }
+        }
+
+        function deleteSinger(index) {
+            if (confirm(`Remover ${singersData[index].name} da lista?`)) {
+                singersData.splice(index, 1);
+                saveData();
+                renderList();
+            }
+        }
+
+        function renderList() {
+            const listContainer = document.getElementById('rankingList');
+            listContainer.innerHTML = '';
+
+            singersData.forEach((singer, index) => {
+                const avg = calculateAverage(singer.album, singer.song, singer.general);
+                
+                // Montagem do Card Material Design
+                const card = document.createElement('div');
+                card.className = 'singer-card';
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2>${singer.name}</h2>
+                        <button class="btn-delete" onclick="deleteSinger(${index})">✕</button>
+                    </div>
+
+                    <div class="grades-grid">
+                        <div class="input-group">
+                            <label>Álbum</label>
+                            <!-- inputmode="decimal" garante o teclado numérico com vírgula/ponto no iOS -->
+                            <input type="number" step="0.1" inputmode="decimal" value="${singer.album}" onchange="updateData(${index}, 'album', this.value)" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>Música</label>
+                            <input type="number" step="0.1" inputmode="decimal" value="${singer.song}" onchange="updateData(${index}, 'song', this.value)" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>Geral</label>
+                            <input type="number" step="0.1" inputmode="decimal" value="${singer.general}" onchange="updateData(${index}, 'general', this.value)" placeholder="0.0">
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="sentiment-select">
+                            <select onchange="updateData(${index}, 'sentiment', this.value)">
+                                <option value="">Definir Sentimento...</option>
+                                <option value="flores" ${singer.sentiment === 'flores' ? 'selected' : ''}>🌺 Flores</option>
+                                <option value="raiva" ${singer.sentiment === 'raiva' ? 'selected' : ''}>🔥 Raiva</option>
+                                <option value="lágrima" ${singer.sentiment === 'lágrima' ? 'selected' : ''}>💧 Lágrima</option>
+                                <option value="remexo" ${singer.sentiment === 'remexo' ? 'selected' : ''}>💃 Remexo</option>
+                            </select>
+                        </div>
+                        <div class="average-display">
+                            <span>MÉDIA</span>
+                            <strong id="avg-${index}">${avg}</strong>
+                        </div>
+                    </div>
+                `;
+                
+                listContainer.appendChild(card);
+            });
+        }
+
+        window.onload = initData;
+    </script>
+</body>
+</html>
