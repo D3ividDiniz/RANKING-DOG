@@ -2,46 +2,48 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <!-- Meta tags vitais para mobile e Safari -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#F3F4F6">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <!-- Cor da barra do Safari no iOS combinando com o gradiente -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Ranking A-Z</title>
     
-    <!-- Fonte Roboto (Padrão Google Material) -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Fonte Poppins: mais moderna, redonda e amigável -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Paleta de Cores Material Design 3 */
+        /* Paleta de Cores Moderna e Vibrante */
         :root {
-            --md-bg: #F3F4F6;
-            --md-surface: #FFFFFF;
-            --md-primary: #6750A4;
-            --md-primary-container: #EADDFF;
-            --md-on-primary-container: #21005D;
-            --md-outline: #79747E;
-            --md-error: #B3261E;
-            --md-text: #1C1B1F;
-            --md-text-secondary: #49454F;
+            --bg-app: #F4F7F9;
+            --surface: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --primary: #667eea;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --danger-bg: #FFF5F5;
+            --danger-text: #E53E3E;
+            --input-bg: #EDF2F7;
+            --focus-ring: rgba(102, 126, 234, 0.4);
         }
 
-        /* Reset e fundo consistente para o Safari */
         html, body {
             margin: 0;
             padding: 0;
-            background-color: var(--md-bg);
-            color: var(--md-text);
-            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: none; /* Melhora o bounce no iOS */
+            overscroll-behavior-y: none;
         }
 
-        /* Top App Bar */
+        /* Header estiloso com gradiente e bordas arredondadas embaixo */
         header {
-            background-color: var(--md-surface);
-            padding: 16px;
+            background: var(--primary-gradient);
+            padding: 24px 20px 32px 20px;
             text-align: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: 0 4px 20px rgba(118, 75, 162, 0.2);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -49,83 +51,93 @@
 
         header h1 {
             margin: 0;
-            font-size: 20px;
-            font-weight: 500;
-            color: var(--md-primary);
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.5px;
         }
 
-        /* Container Principal */
+        /* Container ajustado para subir um pouco no header (efeito sobreposto) */
         .container {
-            padding: 16px;
+            padding: 0 16px 24px 16px;
             max-width: 600px;
-            margin: 0 auto;
+            margin: -20px auto 0 auto; /* Sobe o conteúdo 20px */
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
+            position: relative;
+            z-index: 101;
         }
 
-        /* Componente de Fast Input */
+        /* Card de Input */
         .input-card {
-            background: var(--md-surface);
-            padding: 16px;
-            border-radius: 16px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
         }
 
         .input-card textarea {
             width: 100%;
             box-sizing: border-box;
-            padding: 12px;
-            border: 1px solid var(--md-outline);
-            border-radius: 8px;
-            font-family: 'Roboto', sans-serif;
-            font-size: 16px;
-            min-height: 80px;
+            padding: 16px;
+            background-color: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: var(--text-main);
+            min-height: 100px;
             resize: none;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
         }
 
         .input-card textarea:focus {
-            outline: 2px solid var(--md-primary);
-            border-color: transparent;
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--surface);
+            box-shadow: 0 0 0 4px var(--focus-ring);
         }
 
         .btn-primary {
             width: 100%;
-            background-color: var(--md-primary);
+            background: var(--primary-gradient);
             color: white;
             border: none;
-            padding: 14px;
-            border-radius: 100px; /* Estilo pílula M3 */
-            font-size: 14px;
-            font-weight: 500;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 1px;
             cursor: pointer;
-            min-height: 48px; /* Área de toque ideal para dedos */
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .btn-primary:active {
-            background-color: #553f87;
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
         }
 
-        /* Lista de Cantores (Cards) */
+        /* Lista e Cards dos Cantores */
         #rankingList {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
             padding-bottom: 40px;
         }
 
         .singer-card {
-            background: var(--md-surface);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
+            transition: transform 0.2s;
         }
 
         .card-header {
@@ -136,29 +148,32 @@
 
         .card-header h2 {
             margin: 0;
-            font-size: 18px;
-            font-weight: 500;
-            color: var(--md-text);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
         .btn-delete {
-            background: none;
+            background: var(--danger-bg);
+            color: var(--danger-text);
             border: none;
-            color: var(--md-error);
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
-            padding: 8px 12px;
-            min-height: 48px;
-            min-width: 48px;
-            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            transition: background 0.2s;
         }
 
         .btn-delete:active {
-            background-color: #fce8e8;
+            background: #fcdbdc;
         }
 
-        /* Grid de Notas */
+        /* Grid de Notas (Inputs mais amigáveis) */
         .grades-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -168,25 +183,30 @@
         .input-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
+            align-items: center;
         }
 
         .input-group label {
             font-size: 12px;
-            color: var(--md-text-secondary);
-            font-weight: 500;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
         }
 
         .input-group input {
             width: 100%;
             box-sizing: border-box;
-            padding: 12px 8px;
-            border: 1px solid var(--md-outline);
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 12px 0;
+            background-color: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
             text-align: center;
-            min-height: 48px;
-            /* Remove setas nativas de números */
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
             -moz-appearance: textfield;
         }
 
@@ -197,19 +217,21 @@
         }
 
         .input-group input:focus {
-            outline: 2px solid var(--md-primary);
-            border-color: transparent;
+            outline: none;
+            background-color: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
         }
 
-        /* Footer do Card (Sentimento + Média) */
+        /* Footer do Card */
         .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            background-color: var(--md-primary-container);
-            padding: 12px;
-            border-radius: 8px;
+            gap: 16px;
+            background-color: rgba(102, 126, 234, 0.05);
+            padding: 16px;
+            border-radius: 16px;
         }
 
         .sentiment-select {
@@ -218,31 +240,48 @@
 
         .sentiment-select select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            font-size: 16px;
-            background-color: var(--md-surface);
-            color: var(--md-text);
-            min-height: 48px;
+            padding: 12px 16px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--surface);
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .sentiment-select select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
         }
 
         .average-display {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            min-width: 70px;
+            min-width: 80px;
         }
 
         .average-display span {
-            font-size: 12px;
-            color: var(--md-on-primary-container);
-            font-weight: 500;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
+        /* Média com Gradiente de Cor */
         .average-display strong {
-            font-size: 24px;
-            color: var(--md-primary);
+            font-size: 32px;
+            line-height: 1;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
     </style>
@@ -250,18 +289,16 @@
 <body>
 
     <header>
-        <h1>🎵 Ranking A-Z</h1>
+        <h1>🎵 Ranking de A - Z</h1>
     </header>
 
     <div class="container">
         
-        <!-- Fast Input Card -->
         <div class="input-card">
-            <textarea id="newSingersList" placeholder="Cole nomes aqui (um por linha)..."></textarea>
-            <button class="btn-primary" onclick="addSingersBulk()">Adicionar Nomes</button>
+            <textarea id="newSingersList" placeholder="Cole os novos nomes aqui (um por linha)..."></textarea>
+            <button class="btn-primary" onclick="addSingersBulk()">Adicionar à Lista</button>
         </div>
 
-        <!-- Lista de Cards -->
         <div id="rankingList">
             <!-- Cards injetados via JS -->
         </div>
@@ -313,7 +350,6 @@
         }
 
         function updateData(index, field, value) {
-            // Substitui vírgula por ponto para evitar erros em iOS
             if (field === 'album' || field === 'song' || field === 'general') {
                 value = value.replace(',', '.');
             }
@@ -339,7 +375,7 @@
                 const exists = singersData.some(singer => singer.name.toLowerCase() === name.toLowerCase());
                 
                 if (!exists) {
-                    singersData.unshift({ // unshift para colocar o novo nome no topo da tela
+                    singersData.unshift({
                         id: Date.now() + Math.random(),
                         name: name,
                         album: '',
@@ -376,7 +412,6 @@
             singersData.forEach((singer, index) => {
                 const avg = calculateAverage(singer.album, singer.song, singer.general);
                 
-                // Montagem do Card Material Design
                 const card = document.createElement('div');
                 card.className = 'singer-card';
                 
@@ -389,7 +424,6 @@
                     <div class="grades-grid">
                         <div class="input-group">
                             <label>Álbum</label>
-                            <!-- inputmode="decimal" garante o teclado numérico com vírgula/ponto no iOS -->
                             <input type="number" step="0.1" inputmode="decimal" value="${singer.album}" onchange="updateData(${index}, 'album', this.value)" placeholder="0.0">
                         </div>
                         <div class="input-group">
@@ -413,7 +447,7 @@
                             </select>
                         </div>
                         <div class="average-display">
-                            <span>MÉDIA</span>
+                            <span>Média</span>
                             <strong id="avg-${index}">${avg}</strong>
                         </div>
                     </div>
